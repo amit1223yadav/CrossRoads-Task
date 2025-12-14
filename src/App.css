@@ -1,0 +1,191 @@
+:root {
+  --bg: #0f172a;
+  --surface: #111827;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --primary: #6366f1;
+  --primary-700: #4f46e5;
+  --danger: #ef4444;
+  --success: #22c55e;
+}
+
+.light {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+}
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+#root {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  flex: 1;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  color: var(--text);
+  background: var(--surface);
+}
+.btn.primary { background: var(--primary); border-color: var(--primary-700); }
+.btn.danger { background: var(--danger); }
+.btn.ghost { background: transparent; border-color: #334155; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 16px;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th, .table td {
+  border-bottom: 1px solid #1f2937;
+  padding: 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+.table th { color: var(--muted); font-weight: 600; }
+
+.input, .textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: var(--surface);
+  color: var(--text);
+}
+.textarea { min-height: 100px; }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: grid;
+  place-items: center;
+  z-index: 10;
+}
+.modal {
+  width: 700px;
+  max-width: 95vw;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #0ea5e9;
+  color: white;
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .toolbar {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .table th, .table td {
+    padding: 8px;
+    font-size: 14px;
+  }
+  .btn {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .toolbar {
+    gap: 6px;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .card {
+    padding: 12px;
+  }
+  .table th, .table td {
+    padding: 6px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .table {
+    min-width: 600px;
+  }
+  .app {
+    padding: 16px;
+  }
+  .btn {
+    width: 100%;
+    text-align: center;
+    font-size: 13px;
+    padding: 10px;
+  }
+  .header .btn.ghost {
+    order: 2;
+  }
+  .header .btn.primary {
+    order: 1;
+  }
+}
